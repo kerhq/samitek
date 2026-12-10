@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Самитэк — покрытия для труб</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#12263D;--navy-dark:#091728;--blue:#2F6DB8;--blue-l:#A9CCF2;--orange:#D4541A;--orange-h:#B8441A;
+  --bg:#EEF2F7;--white:#fff;--text:#12263D;--muted:#61758A;--border:#D3DCE6;
+}
+body{font-family:'IBM Plex Sans',sans-serif;color:var(--text);background:var(--white);font-size:15px;line-height:1.65}
+a{text-decoration:none;color:inherit}
+.page{display:none}.page.active{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* TOP BAR */
+.top-bar{background:var(--navy-dark);color:rgba(255,255,255,.65);font-size:13px;padding:8px 0}
+.top-bar .wrap{display:flex;justify-content:space-between;align-items:center}
+.top-bar a{color:rgba(255,255,255,.65)}.top-bar a:hover{color:#fff}
+.tb-l,.tb-r{display:flex;gap:20px;align-items:center}
+
+/* HEADER + LOGO (one font for mark, name and tagline) */
+.header{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.h-inner{display:flex;align-items:stretch;min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;padding-right:28px;cursor:pointer}
+.logo-mark,.logo-name,.logo-sub{font-family:'Oswald',sans-serif}
+.logo-mark{width:40px;height:40px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;color:#fff;flex-shrink:0}
+.logo-name{font-size:22px;font-weight:600;color:#fff;letter-spacing:1.5px;line-height:1}
+.logo-sub{font-size:11px;font-weight:400;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+nav{display:flex;align-items:stretch;flex:1}
+nav a{display:flex;align-items:center;padding:0 16px;color:rgba(255,255,255,.8);font-size:13.5px;font-weight:500;border-bottom:3px solid transparent;transition:.15s;cursor:pointer;white-space:nowrap}
+nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
+.h-cta{display:flex;align-items:center;gap:18px;padding-left:20px;border-left:1px solid rgba(255,255,255,.12);margin-left:auto;flex-shrink:0}
+.h-contact{display:flex;flex-direction:column;line-height:1.25;text-align:right}
+.h-phone{font-family:'Oswald',sans-serif;font-size:18px;font-weight:500;color:#fff}
+.h-phone:hover{color:var(--orange)}
+.h-mail{font-size:12px;color:rgba(255,255,255,.55)}.h-mail:hover{color:#fff}
+.btn-cb{background:var(--orange);color:#fff;padding:10px 18px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;white-space:nowrap;transition:.15s;display:inline-block}
+.btn-cb:hover{background:var(--orange-h)}
+
+/* SHARED */
+.section{padding:72px 0}
+.sec-label{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.sec-title{font-family:'Oswald',sans-serif;font-size:32px;font-weight:600;color:var(--navy);line-height:1.15;letter-spacing:.3px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:20px}
+.sec-link{color:var(--orange);font-size:14px;font-weight:500;border-bottom:1px solid rgba(212,84,26,.3);padding-bottom:1px;cursor:pointer;white-space:nowrap}
+.bg-light{background:var(--bg)}
+.btn-primary{background:var(--orange);color:#fff;padding:13px 30px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;letter-spacing:.4px;transition:.15s;display:inline-block}
+.btn-primary:hover{background:var(--orange-h)}
+.btn-outline{background:transparent;color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.35);padding:13px 30px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:.15s;display:inline-block}
+.btn-outline:hover{border-color:#fff;color:#fff}
+
+/* PHOTO BLOCKS (real photo from img/ if present, otherwise built-in dark-blue artwork) */
+.ph{position:relative;overflow:hidden;background:#071426}
+.ph-art,.ph>img{position:absolute;inset:0;width:100%;height:100%}
+.ph>img{object-fit:cover}
+
+.breadcrumbs{background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border)}
+.breadcrumbs .wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.breadcrumbs span.lnk{cursor:pointer;color:var(--orange)}.breadcrumbs span.lnk:hover{text-decoration:underline}
+.page-hero{background:var(--navy);padding:48px 0}
+.page-hero h1{font-family:'Oswald',sans-serif;font-size:38px;font-weight:600;color:#fff;letter-spacing:.3px}
+.page-hero p{color:rgba(255,255,255,.65);font-size:15px;margin-top:10px;max-width:640px}
+
+/* HOME */
+.hero{background:var(--navy-dark);position:relative;overflow:hidden;padding:72px 0 80px}
+.hero-bg{position:absolute;inset:0}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,23,40,.92) 0%,rgba(9,23,40,.7) 55%,rgba(9,23,40,.45) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero-inner{display:grid;grid-template-columns:1fr 370px;gap:56px;align-items:center}
+.hero-badge{display:inline-block;background:rgba(47,109,184,.3);border:1px solid rgba(169,204,242,.45);color:#CFE3F9;font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;margin-bottom:18px}
+.hero h1{font-family:'Oswald',sans-serif;font-size:46px;font-weight:600;color:#fff;line-height:1.1;margin-bottom:18px}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.75);max-width:500px;line-height:1.7;margin-bottom:34px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.form-card{background:#fff;padding:30px 26px;box-shadow:0 8px 40px rgba(0,0,0,.3)}
+.form-card h3{font-family:'Oswald',sans-serif;font-size:18px;color:var(--navy);margin-bottom:4px}
+.form-card .fc-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.fg{margin-bottom:12px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 13px;border:1px solid var(--border);font-family:inherit;font-size:14px;color:var(--text);outline:none;transition:.15s;background:#fff;border-radius:0}
+.fg select{appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--orange)}
+.fg input.err{border-color:#d33}
+.f-submit{width:100%;background:var(--orange);color:#fff;border:none;padding:13px;font-family:'Oswald',sans-serif;font-size:16px;font-weight:500;cursor:pointer;transition:.15s}
+.f-submit:hover{background:var(--orange-h)}
+.f-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:9px}
+
+.stats-band{background:var(--blue)}
+.stats-band .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:22px 24px;border-right:1px solid rgba(255,255,255,.22);text-align:center}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:#fff;line-height:1}
+.stat-l{font-size:12px;color:rgba(255,255,255,.8);margin-top:4px}
+
+/* photo tiles */
+.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{height:270px;cursor:pointer;display:flex;align-items:flex-end;color:#fff}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,38,0) 25%,rgba(7,20,38,.92) 100%);z-index:1;transition:.2s}
+.tile:hover::after{background:linear-gradient(180deg,rgba(7,20,38,.1) 10%,rgba(7,20,38,.95) 100%)}
+.tile::before{content:'';position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--orange);z-index:3;transition:width .25s}
+.tile:hover::before{width:100%}
+.tile-body{position:relative;z-index:2;padding:22px 24px;width:100%}
+.tile h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:500;line-height:1.25;margin-bottom:6px}
+.tile p{font-size:13px;color:rgba(255,255,255,.78);line-height:1.55}
+.tile .more{display:inline-block;margin-top:10px;color:#F59A6B;font-size:13px;font-weight:500}
+
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-content p{font-size:15px;color:#43566B;margin-bottom:16px;line-height:1.75}
+.feat-list{margin-top:24px;display:flex;flex-direction:column;gap:13px}
+.feat{display:flex;gap:13px;align-items:flex-start}
+.feat-chk{width:22px;height:22px;background:var(--blue);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.feat-chk svg{width:11px;height:11px;color:#fff}
+.feat span{font-size:14px;line-height:1.5}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.a-card{background:#fff;padding:26px 22px;text-align:center}
+.a-num{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:var(--blue);line-height:1;margin-bottom:5px}
+.a-lbl{font-size:13px;color:var(--muted);line-height:1.4}
+.contact-block{margin-top:14px;background:var(--navy);padding:26px 22px;color:rgba(255,255,255,.65);font-size:14px;line-height:1.7}
+.contact-block strong{font-family:'Oswald',sans-serif;font-size:16px;color:#fff;display:block;margin-bottom:6px}
+.contact-block a{color:#F59A6B;font-weight:600}
+.contact-block a.email{color:rgba(255,255,255,.7);font-weight:400}
+
+/* geo band: text spans exactly the width of the main content */
+.geo-band{background:var(--navy);border-top:1px solid rgba(255,255,255,.08);padding:26px 0}
+.geo-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.geo-text .geo-lbl{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-l);margin-bottom:4px}
+.geo-text .geo-h{font-family:'Oswald',sans-serif;font-size:22px;color:#fff;font-weight:500}
+.geo-chips{display:flex;gap:10px;flex-wrap:wrap}
+.geo-chip{border:1px solid rgba(169,204,242,.5);color:#fff;font-size:14px;font-weight:500;padding:8px 18px;background:rgba(47,109,184,.25)}
+
+.cta-band{background:var(--navy);padding:52px 0}
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.cta-text h2{font-family:'Oswald',sans-serif;font-size:28px;color:#fff;margin-bottom:6px;font-weight:600}
+.cta-text p{font-size:15px;color:rgba(255,255,255,.6)}
+.cta-acts{display:flex;gap:16px;align-items:center;flex-shrink:0}
+.cta-phone{font-family:'Oswald',sans-serif;font-size:24px;font-weight:500;color:#fff}
+.cta-phone:hover{color:#F59A6B}
+.div-v{width:1px;height:36px;background:rgba(255,255,255,.2)}
+.calc-band{background:linear-gradient(90deg,#0c2a52,#12396f);padding:52px 0;text-align:center}
+.calc-band h2{font-family:'Oswald',sans-serif;font-size:30px;color:#fff;font-weight:600;margin-bottom:8px}
+.calc-band p{color:rgba(255,255,255,.75);margin-bottom:22px}
+
+/* FOOTER */
+.footer{background:var(--navy-dark);padding:56px 0 28px}
+.footer-main{display:grid;grid-template-columns:280px 1fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.footer-about{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;margin:16px 0 20px}
+.footer-contacts{display:flex;flex-direction:column;gap:9px}
+.fc-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:rgba(255,255,255,.55)}
+.fc-item svg{width:13px;height:13px;color:var(--orange);flex-shrink:0;margin-top:3px}
+.fc-item a:hover{color:#fff}
+.f-col h4{font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;color:rgba(255,255,255,.85);letter-spacing:.5px;text-transform:uppercase;margin-bottom:18px}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:9px}
+.f-links li span{font-size:13px;color:rgba(255,255,255,.45);cursor:pointer;transition:.15s}
+.f-links li span:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;display:flex;justify-content:space-between}
+.footer-copy,.footer-priv{font-size:12px;color:rgba(255,255,255,.3)}
+
+/* CATALOG */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.cat-card{background:#fff;border:1px solid var(--border);cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.cat-card:hover{border-color:var(--blue);box-shadow:0 6px 24px rgba(18,38,61,.1)}
+.cat-card .ph{height:190px}
+.cat-body{padding:22px 24px 24px}
+.cat-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:500;color:var(--navy);margin-bottom:6px;line-height:1.3}
+.cat-body p{font-size:14px;color:var(--muted);line-height:1.6}
+.cat-link{color:var(--orange);font-size:13px;font-weight:500;margin-top:12px;display:inline-block}
+
+/* steel pipes: dark, large type so the block does not get lost */
+.pipes-sec{background:var(--navy);padding:76px 0;position:relative;overflow:hidden}
+.pipes-sec .sec-title{color:#fff;font-size:36px}
+.pipes-sec .sec-label{color:#F59A6B}
+.pipes-lead{color:rgba(255,255,255,.75);font-size:17px;max-width:680px;margin-top:12px}
+.pipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.pipe-card{background:#0d1f35;border-left:5px solid var(--orange);padding:28px 28px 26px;cursor:pointer;transition:.2s}
+.pipe-card:hover{background:#13304f}
+.pipe-gost{font-family:'Oswald',sans-serif;font-size:24px;font-weight:600;color:#F59A6B;letter-spacing:.5px;margin-bottom:8px}
+.pipe-card h3{font-family:'Oswald',sans-serif;font-size:21px;font-weight:500;color:#fff;margin-bottom:8px;line-height:1.25}
+.pipe-card p{font-size:15px;color:rgba(255,255,255,.78);line-height:1.6}
+
+/* fittings: blue icon on white "photo" field */
+.fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.fit-card{background:#fff;border:1px solid var(--border);cursor:pointer;transition:.2s}
+.fit-card:hover{border-color:var(--blue);box-shadow:0 6px 24px rgba(18,38,61,.1)}
+.fit-photo{height:180px;background:#fff;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.fit-photo svg.fi{width:128px;height:128px}
+.fit-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.fit-card .cat-body{padding:20px 22px 22px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{background:var(--bg);color:var(--navy);font-size:11px;padding:3px 10px;font-weight:500}
+
+/* DETAIL */
+.prod-detail{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:flex-start}
+.d-ph{height:340px;margin-bottom:20px}
+.d-ico{background:#fff;border:1px solid var(--border);padding:34px;text-align:center;margin-bottom:20px}
+.d-ico svg{width:190px;height:190px}
+.prod-specs{background:var(--bg);padding:24px;margin-bottom:8px}
+.prod-specs h4,.sidebar-gosts h4{font-family:'Oswald',sans-serif;font-size:15px;color:var(--navy);margin-bottom:14px;letter-spacing:.3px}
+.spec-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.spec-row:last-child{border-bottom:none}
+.spec-key{color:var(--muted)}.spec-val{font-weight:500;color:var(--navy);text-align:right}
+.prod-sidebar{position:sticky;top:90px}
+.sidebar-card{background:var(--navy);padding:28px 24px;color:#fff;margin-bottom:16px}
+.sidebar-card h4{font-family:'Oswald',sans-serif;font-size:17px;color:#fff;margin-bottom:12px}
+.sidebar-card p{font-size:13px;color:rgba(255,255,255,.65);margin-bottom:20px}
+.sidebar-card .btn-primary{width:100%;text-align:center}
+.sidebar-phone{font-family:'Oswald',sans-serif;font-size:20px;color:#F59A6B;display:block;text-align:center;margin-top:8px}
+.sidebar-gosts{background:#fff;border:1px solid var(--border);padding:24px}
+.gost-item{display:flex;gap:10px;font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.4}
+.gost-item svg{width:14px;height:14px;color:var(--blue);flex-shrink:0;margin-top:2px}
+.prod-desc h2{font-family:'Oswald',sans-serif;font-size:22px;color:var(--navy);margin:28px 0 14px}
+.prod-desc p{font-size:15px;color:#43566B;line-height:1.75;margin-bottom:14px}
+.prod-desc ul{padding-left:20px;color:#43566B;font-size:15px;line-height:1.7}
+.prod-desc ul li{margin-bottom:6px}
+
+/* PRODUCTION */
+.stages{display:flex;flex-direction:column;gap:14px}
+.stage{display:grid;grid-template-columns:72px 300px 1fr;background:#fff;border:1px solid var(--border);overflow:hidden}
+.stage-num{background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;color:#fff}
+.stage .ph{min-height:170px}
+.stage-body{padding:26px 30px;display:flex;flex-direction:column;justify-content:center}
+.stage-body h3{font-family:'Oswald',sans-serif;font-size:20px;color:var(--navy);margin-bottom:8px;font-weight:500}
+.stage-body p{font-size:14.5px;color:var(--muted);line-height:1.65}
+.quality-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.qual-item{background:#fff;border:1px solid var(--border);border-top:4px solid var(--blue);padding:32px 30px;display:flex;gap:22px;align-items:flex-start}
+.qual-item svg{width:46px;height:46px;color:var(--blue);flex-shrink:0}
+.qual-item h4{font-family:'Oswald',sans-serif;font-size:21px;color:var(--navy);margin-bottom:8px;font-weight:500}
+.qual-item p{font-size:15.5px;color:var(--muted);line-height:1.65}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{background:#fff;border:1px solid var(--border)}
+.case .ph{height:210px}
+.case-body{padding:22px 24px}
+.case-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:500;color:var(--navy);margin-bottom:8px}
+.case-body p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* DOCS */
+.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cert-card{background:#fff;padding:22px;text-align:center;border:1px solid var(--border);transition:.15s}
+.cert-card:hover{border-color:var(--blue)}
+.cert-icon{width:44px;height:55px;background:var(--bg);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.cert-icon svg{width:20px;height:20px;color:var(--navy)}
+.cert-card h4{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.cert-card p{font-size:12px;color:var(--muted)}
+
+/* CONTACTS */
+.contacts-inner{display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:flex-start}
+.contacts-info h2{font-family:'Oswald',sans-serif;font-size:24px;color:var(--navy);margin-bottom:24px}
+.cont-rows{display:flex;flex-direction:column;gap:22px}
+.cont-row{display:flex;gap:16px;align-items:flex-start}
+.cont-row-icon{width:44px;height:44px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cont-row-icon svg{width:20px;height:20px;color:#fff}
+.cont-row-body h4{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cont-row-body p,.cont-row-body a{font-size:15px;line-height:1.5}
+.cont-row-body a:hover{color:var(--orange)}
+.cont-form{background:var(--bg);padding:34px 30px}
+.cont-form h3{font-family:'Oswald',sans-serif;font-size:20px;color:var(--navy);margin-bottom:4px}
+.cont-form .cf-sub{font-size:13px;color:var(--muted);margin-bottom:22px}
+.fg textarea{resize:vertical;min-height:100px}
+.map-placeholder{background:var(--bg);height:280px;margin-top:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);font-size:14px;color:var(--muted);flex-direction:column;gap:10px}
+.map-placeholder svg{width:36px;height:36px;color:var(--blue)}
+
+@media(max-width:980px){
+  .top-bar{display:none}
+  .h-inner{flex-wrap:wrap}
+  nav{order:3;width:100%;overflow-x:auto}
+  .h-cta{border-left:none}
+  .hero-inner,.about-inner,.prod-detail,.contacts-inner{grid-template-columns:1fr;gap:32px}
+  .tile-grid,.cat-grid,.pipe-grid,.fit-grid,.case-grid,.quality-grid{grid-template-columns:1fr}
+  .certs-grid,.stats-band .wrap{grid-template-columns:repeat(2,1fr)}
+  .footer-main{grid-template-columns:1fr 1fr}
+  .stage{grid-template-columns:56px 1fr}.stage .ph{grid-column:2;min-height:160px;order:3}.stage-body{grid-column:2}
+  .cta-inner{flex-direction:column;align-items:flex-start}
+  .hero h1{font-size:34px}
+  .prod-sidebar{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SVG SPRITE: icons + dark-blue artwork ══ -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+  <linearGradient id="gBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050d18"/><stop offset="1" stop-color="#12315c"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82d6"/><stop offset="1" stop-color="#0e2a52"/></linearGradient>
+  <linearGradient id="gCyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1c33"/><stop offset=".3" stop-color="#3b82d6"/><stop offset=".45" stop-color="#9cc8f5"/><stop offset=".62" stop-color="#2a63ad"/><stop offset="1" stop-color="#071426"/></linearGradient>
+  <radialGradient id="gGlow"><stop offset="0" stop-color="#5aa5ff" stop-opacity=".65"/><stop offset="1" stop-color="#5aa5ff" stop-opacity="0"/></radialGradient>
+  <g id="pipe-end">
+    <circle r="46" fill="url(#gSteel)" stroke="#8fc0f5" stroke-opacity=".6" stroke-width="2"/>
+    <circle r="35" fill="#03070d"/>
+    <circle r="35" fill="none" stroke="#6fa8e8" stroke-opacity=".45" stroke-width="2"/>
+    <path d="M-34 -14A37 37 0 0 1 -10 -35" stroke="#cfe5ff" stroke-opacity=".5" stroke-width="3" fill="none"/>
+  </g>
+</defs>
+
+<symbol id="sc-pipes" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="url(#gBg)"/>
+  <ellipse cx="260" cy="90" rx="200" ry="110" fill="url(#gGlow)"/>
+  <use href="#pipe-end" x="48" y="262"/><use href="#pipe-end" x="144" y="262"/><use href="#pipe-end" x="240" y="262"/><use href="#pipe-end" x="336" y="262"/>
+  <use href="#pipe-end" x="96" y="180"/><use href="#pipe-end" x="192" y="180"/><use href="#pipe-end" x="288" y="180"/><use href="#pipe-end" x="384" y="180"/>
+  <use href="#pipe-end" x="48" y="98"/><use href="#pipe-end" x="144" y="98"/><use href="#pipe-end" x="240" y="98"/><use href="#pipe-end" x="336" y="98"/>
+  <use href="#pipe-end" x="96" y="16"/><use href="#pipe-end" x="192" y="16"/><use href="#pipe-end" x="288" y="16"/>
+</symbol>
+<symbol id="sc-line" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="url(#gBg)"/>
+  <ellipse cx="300" cy="110" rx="170" ry="90" fill="url(#gGlow)"/>
+  <rect x="-10" y="28" width="420" height="62" fill="url(#gCyl)" opacity=".55"/>
+  <rect x="-10" y="108" width="420" height="116" fill="url(#gCyl)"/>
+  <rect x="-10" y="224" width="420" height="80" fill="#03070d" opacity=".75"/>
+  <rect x="90" y="108" width="6" height="116" fill="#04101f" opacity=".5"/><rect x="250" y="108" width="6" height="116" fill="#04101f" opacity=".5"/>
+  <circle cx="60" cy="60" r="2" fill="#cfe5ff"/><circle cx="330" cy="70" r="1.6" fill="#cfe5ff"/><circle cx="200" cy="48" r="1.6" fill="#cfe5ff"/>
+</symbol>
+<symbol id="sc-shop" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="url(#gBg)"/>
+  <g fill="#7db6ff" opacity=".38"><rect x="24" y="22" width="44" height="54"/><rect x="82" y="22" width="44" height="54"/><rect x="140" y="22" width="44" height="54"/><rect x="198" y="22" width="44" height="54"/><rect x="256" y="22" width="44" height="54"/><rect x="314" y="22" width="44" height="54"/></g>
+  <rect x="0" y="96" width="400" height="7" fill="#050d18"/><rect x="180" y="103" width="3" height="46" fill="#050d18"/><rect x="170" y="149" width="24" height="10" fill="#050d18"/>
+  <ellipse cx="210" cy="210" rx="190" ry="70" fill="url(#gGlow)"/>
+  <rect x="14" y="196" width="372" height="28" rx="14" fill="url(#gCyl)"/>
+  <rect x="40" y="228" width="320" height="26" rx="13" fill="url(#gCyl)"/>
+  <rect x="0" y="262" width="400" height="40" fill="#03070d" opacity=".8"/>
+  <g fill="#ff9a4a"><circle cx="150" cy="186" r="2.2"/><circle cx="162" cy="178" r="1.6"/><circle cx="140" cy="176" r="1.4"/><circle cx="172" cy="190" r="1.8"/><circle cx="156" cy="168" r="1.2"/></g>
+</symbol>
+<symbol id="sc-fit" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="300" fill="url(#gBg)"/>
+  <ellipse cx="220" cy="130" rx="180" ry="100" fill="url(#gGlow)"/>
+  <path d="M90 300V190Q90 100 180 100H420" fill="none" stroke="#0a1f3d" stroke-width="74"/>
+  <path d="M90 300V190Q90 100 180 100H420" fill="none" stroke="#3b82d6" stroke-width="56"/>
+  <path d="M90 300V190Q90 100 180 100H420" fill="none" stroke="#bfdcfa" stroke-width="8" opacity=".55"/>
+  <rect x="64" y="262" width="52" height="14" fill="#0a1f3d"/><rect x="330" y="68" width="14" height="64" fill="#0a1f3d"/>
+</symbol>
+
+<!-- blue technical icons (fittings) -->
+<symbol id="i-elbow" viewBox="0 0 120 120">
+  <path d="M32 108V70Q32 38 64 38H108" fill="none" stroke="#1B3F73" stroke-width="30"/>
+  <path d="M32 108V70Q32 38 64 38H108" fill="none" stroke="#4A8BDB" stroke-width="22"/>
+  <path d="M27 108V70Q27 33 64 33H108" fill="none" stroke="#CFE3F9" stroke-width="3" opacity=".8"/>
+  <rect x="13" y="100" width="38" height="10" rx="2" fill="#1B3F73"/><rect x="100" y="19" width="10" height="38" rx="2" fill="#1B3F73"/>
+</symbol>
+<symbol id="i-tee" viewBox="0 0 120 120">
+  <path d="M6 78H114M60 78V14" fill="none" stroke="#1B3F73" stroke-width="30"/>
+  <path d="M6 78H114M60 78V14" fill="none" stroke="#4A8BDB" stroke-width="22"/>
+  <path d="M10 71H50Q53 71 53 68V16M67 16V68Q67 71 70 71H110" fill="none" stroke="#CFE3F9" stroke-width="3" opacity=".8"/>
+  <rect x="4" y="58" width="10" height="40" rx="2" fill="#1B3F73"/><rect x="106" y="58" width="10" height="40" rx="2" fill="#1B3F73"/><rect x="40" y="4" width="40" height="10" rx="2" fill="#1B3F73"/>
+</symbol>
+<symbol id="i-reducer" viewBox="0 0 120 120">
+  <path d="M22 26L98 44V76L22 94Z" fill="#4A8BDB" stroke="#1B3F73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M24 38L96 54" stroke="#CFE3F9" stroke-width="4" opacity=".75"/>
+  <rect x="12" y="20" width="10" height="80" rx="2" fill="#1B3F73"/><rect x="98" y="38" width="10" height="44" rx="2" fill="#1B3F73"/>
+</symbol>
+<symbol id="i-cap" viewBox="0 0 120 120">
+  <path d="M24 30H58Q104 30 104 60Q104 90 58 90H24Z" fill="#4A8BDB" stroke="#1B3F73" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M34 41H58Q92 41 92 54" fill="none" stroke="#CFE3F9" stroke-width="4" opacity=".8" stroke-linecap="round"/>
+  <rect x="14" y="24" width="10" height="72" rx="2" fill="#1B3F73"/>
+</symbol>
+<symbol id="i-support" viewBox="0 0 120 120">
+  <rect x="16" y="94" width="88" height="10" rx="2" fill="#1B3F73"/>
+  <path d="M36 94L47 74H73L84 94Z" fill="#2F6DB8" stroke="#1B3F73" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="60" cy="50" r="25" fill="#4A8BDB" stroke="#1B3F73" stroke-width="4"/>
+  <circle cx="60" cy="50" r="14" fill="#0E2A52"/>
+  <path d="M33 50A27 27 0 0 1 87 50" fill="none" stroke="#1B3F73" stroke-width="6"/>
+  <rect x="26" y="46" width="12" height="9" fill="#1B3F73"/><rect x="82" y="46" width="12" height="9" fill="#1B3F73"/>
+</symbol>
+<symbol id="i-ifs" viewBox="0 0 120 120">
+  <rect x="4" y="46" width="112" height="28" fill="#4A8BDB" stroke="#1B3F73" stroke-width="3"/>
+  <rect x="38" y="24" width="12" height="72" fill="#1B3F73"/><rect x="70" y="24" width="12" height="72" fill="#1B3F73"/>
+  <rect x="50" y="24" width="20" height="72" fill="#E8833A"/>
+  <rect x="32" y="30" width="56" height="4" fill="#A9CCF2"/><rect x="32" y="86" width="56" height="4" fill="#A9CCF2"/>
+  <rect x="30" y="27" width="4" height="10" fill="#1B3F73"/><rect x="86" y="27" width="4" height="10" fill="#1B3F73"/><rect x="30" y="83" width="4" height="10" fill="#1B3F73"/><rect x="86" y="83" width="4" height="10" fill="#1B3F73"/>
+</symbol>
+<symbol id="i-pipes" viewBox="0 0 120 120">
+  <g fill="#4A8BDB" stroke="#1B3F73" stroke-width="4"><circle cx="38" cy="82" r="25"/><circle cx="82" cy="82" r="25"/><circle cx="60" cy="42" r="25"/></g>
+  <g fill="#0E2A52" stroke="#A9CCF2" stroke-width="2"><circle cx="38" cy="82" r="15"/><circle cx="82" cy="82" r="15"/><circle cx="60" cy="42" r="15"/></g>
+</symbol>
+</svg>
+
+<!-- ══ TOP BAR ══ -->
+<div class="top-bar"><div class="wrap">
+  <div class="tb-l"><span>Пн–Пт: 8:00–17:00</span></div>
+  <div class="tb-r"><span>г. Лениногорск, ул. Камала, 4</span><a href="#" onclick="go('contacts');return false">Контакты</a></div>
+</div></div>
+
+<!-- ══ HEADER ══ -->
+<header class="header"><div class="wrap"><div class="h-inner">
+  <div class="logo" onclick="go('home')">
+    <div class="logo-mark">С</div>
+    <div><div class="logo-name">САМИТЭК</div><div class="logo-sub">Покрытия для труб</div></div>
+  </div>
+  <nav>
+    <a id="nav-home" onclick="go('home')" class="active">Главная</a>
+    <a id="nav-products" onclick="go('products')">Продукция</a>
+    <a id="nav-production" onclick="go('production')">Производство</a>
+    <a id="nav-docs" onclick="go('docs')">Документы</a>
+    <a id="nav-contacts" onclick="go('contacts')">Контакты</a>
+  </nav>
+  <div class="h-cta">
+    <div class="h-contact">
+      <a href="tel:+79093101080" class="h-phone">+7 (909) 310-10-80</a>
+      <a href="mailto:rnkm@bk.ru" class="h-mail">rnkm@bk.ru</a>
+    </div>
+    <button class="btn-cb" onclick="go('contacts')">Оставить заявку</button>
+  </div>
+</div></div></header>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="ph" data-s="sc-line" style="position:absolute;inset:0"></div>
+      <!-- Положите видео трубы в файл video/pipe.mp4 — оно заменит фон автоматически -->
+      <video autoplay muted loop playsinline preload="metadata"><source src="video/pipe.mp4" type="video/mp4"></video>
+    </div>
+    <div class="wrap"><div class="hero-inner">
+      <div>
+        <div class="hero-badge">Производство с 2003 года</div>
+        <h1>Покрытия для труб и трубопроводных систем</h1>
+        <p class="hero-desc">ООО «Самитэк» — производственное предприятие по нанесению антикоррозийных покрытий. Поставки во все регионы России и ближнего зарубежья.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="go('products')">Каталог продукции</button>
+          <a class="btn-outline" href="mailto:mail1@samitek.ru?subject=Запрос%20прайс-листа">Запросить прайс</a>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Получить консультацию</h3>
+        <p class="fc-sub">Ответим в течение 30 минут</p>
+        <div class="fg"><input type="text" placeholder="Ваше имя"></div>
+        <div class="fg"><input type="tel" placeholder="Телефон *" data-req></div>
+        <div class="fg"><select><option value="" disabled selected>Тип продукции</option><option>Наружное антикоррозийное покрытие</option><option>Наружное эпоксидное покрытие</option><option>Внутреннее ЦП покрытие</option><option>Внутреннее антикоррозийное покрытие</option><option>Фасонные изделия трубопровода</option><option>Опоры / ИФС</option></select></div>
+        <div class="fg"><input type="email" placeholder="E-mail"></div>
+        <button class="f-submit" onclick="sendForm(this)">Отправить заявку →</button>
+        <p class="f-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="stats-band"><div class="wrap">
+    <div class="stat"><div class="stat-n">20+</div><div class="stat-l">лет на рынке</div></div>
+    <div class="stat"><div class="stat-n">500+</div><div class="stat-l">выполненных объектов</div></div>
+    <div class="stat"><div class="stat-n">14</div><div class="stat-l">регионов присутствия</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">контроль качества</div></div>
+  </div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="sec-label">Наша продукция</div><div class="sec-title">Трубы и детали трубопровода<br>с антикоррозийным покрытием</div></div>
+        <span class="sec-link" onclick="go('products')">Весь каталог →</span>
+      </div>
+      <div class="tile-grid">
+        <div class="tile ph" data-s="sc-line" data-img="coat-outer.jpg" onclick="openProduct('antikor')"><div class="tile-body"><h3>Наружное антикоррозийное покрытие</h3><p>2- и 3-слойное по ГОСТ Р 51164-98 и ГОСТ 9.602-2005, включая УС-покрытие.</p><span class="more">Подробнее →</span></div></div>
+        <div class="tile ph" data-s="sc-shop" data-img="coat-epoxy.jpg" onclick="openProduct('epoxy')"><div class="tile-body"><h3>Наружное эпоксидное покрытие труб</h3><p>Защита наружной поверхности стальных труб эпоксидными материалами.</p><span class="more">Подробнее →</span></div></div>
+        <div class="tile ph" data-s="sc-pipes" data-img="coat-cement.jpg" onclick="openProduct('vcp')"><div class="tile-body"><h3>Внутреннее ЦП покрытие</h3><p>По ТУ 1390-003-61829333-12. Для водо- и нефтепроводов.</p><span class="more">Подробнее →</span></div></div>
+        <div class="tile ph" data-s="sc-shop" data-img="coat-inner.jpg" onclick="openProduct('inner')"><div class="tile-body"><h3>Внутреннее антикоррозийное покрытие</h3><p>Нанесение внутреннего антикоррозийного покрытия на основе высоковязких материалов.</p><span class="more">Подробнее →</span></div></div>
+        <div class="tile ph" data-s="sc-fit" data-img="fittings.jpg" onclick="openProduct('elbow')"><div class="tile-body"><h3>Фасонные изделия трубопровода</h3><p>Отводы, переходы, тройники, заглушки по ГОСТ 17375, 30753 — с покрытием и без.</p><span class="more">Подробнее →</span></div></div>
+        <div class="tile ph" data-s="sc-line" data-img="customer.jpg" onclick="openProduct('service')"><div class="tile-body"><h3>Покрытие труб заказчика</h3><p>Услуги по нанесению УС-покрытия на трубы заказчика.</p><span class="more">Подробнее →</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="wrap"><div class="about-inner">
+      <div class="about-content">
+        <div class="sec-label">О компании</div>
+        <div class="sec-title" style="margin-bottom:22px">Эксперт в защите трубопроводов с 2003 года</div>
+        <p>ООО «Самитэк» — крупное производственное предприятие с высоким технологическим потенциалом. Основная деятельность — производство труб и фасонной продукции с антикоррозийными покрытиями.</p>
+        <p>Уникальные технологии и многолетний опыт позволяют создавать продукцию, отвечающую строгим требованиям надёжности, долговечности и экологичности.</p>
+        <div class="feat-list">
+          <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Современное оборудование и инновационные материалы</span></div>
+          <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Полный цикл производства — от нанесения до монтажа</span></div>
+          <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Соответствие ГОСТ и СНиП, наличие сертификатов</span></div>
+          <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Доставка в регионы России и ближнего зарубежья, профессиональная поддержка</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="about-cards">
+          <div class="a-card"><div class="a-num">20+</div><div class="a-lbl">лет опыта</div></div>
+          <div class="a-card"><div class="a-num">500+</div><div class="a-lbl">объектов</div></div>
+          <div class="a-card"><div class="a-num">14</div><div class="a-lbl">регионов</div></div>
+          <div class="a-card"><div class="a-num">100%</div><div class="a-lbl">контроль качества</div></div>
+        </div>
+        <div class="contact-block"><strong>Вопросы по продукции?</strong>Звоните: <a href="tel:+78559524343">+7 (85595) 2-43-43</a><br>Пишите: <a href="mailto:info@samitek.ru" class="email">info@samitek.ru</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="geo-band"><div class="wrap"><div class="geo-inner">
+    <div class="geo-text"><div class="geo-lbl">Поставки</div><div class="geo-h">Во все регионы России и ближнего зарубежья</div></div>
+    <div class="geo-chips"><span class="geo-chip">Россия</span><span class="geo-chip">Казахстан</span><span class="geo-chip">Беларусь</span><span class="geo-chip">СНГ</span></div>
+  </div></div></div>
+
+  <div class="calc-band"><div class="wrap">
+    <h2>Рассчитайте стоимость нанесения покрытия</h2>
+    <p>Под параметры вашего объекта (диаметр трубы, условия эксплуатации)</p>
+    <a class="btn-primary" href="mailto:mail1@samitek.ru?subject=Расчёт%20стоимости%20и%20сроков">Рассчитать стоимость и сроки</a>
+  </div></div>
+</div>
+
+<!-- ═══════════ PRODUCTS ═══════════ -->
+<div id="page-products" class="page">
+  <div class="breadcrumbs"><div class="wrap"><span class="lnk" onclick="go('home')">Главная</span><span>›</span><span>Продукция</span></div></div>
+  <div class="page-hero"><div class="wrap"><h1>Каталог продукции</h1><p>Трубы, покрытия, фасонные изделия — производство и поставки в регионы России и ближнего зарубежья</p></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-label">Покрытия</div><div class="sec-title">Защита труб и деталей</div></div></div>
+      <div class="cat-grid">
+        <div class="cat-card" onclick="openProduct('antikor')"><div class="ph" data-s="sc-line" data-img="coat-outer.jpg"></div><div class="cat-body"><h3>Наружное антикоррозийное покрытие (2- и 3-слойное)</h3><p>Нормального и усиленного типа. Применяется для защиты стальных трубопроводов подземной и надземной прокладки.</p><span class="cat-link">Подробнее →</span></div></div>
+        <div class="cat-card" onclick="openProduct('epoxy')"><div class="ph" data-s="sc-shop" data-img="coat-epoxy.jpg"></div><div class="cat-body"><h3>Наружное эпоксидное покрытие труб</h3><p>Защита наружной поверхности стальных труб эпоксидными материалами.</p><span class="cat-link">Подробнее →</span></div></div>
+        <div class="cat-card" onclick="openProduct('vcp')"><div class="ph" data-s="sc-pipes" data-img="coat-cement.jpg"></div><div class="cat-body"><h3>Внутреннее цементно-песчаное покрытие</h3><p>Защита внутренней поверхности трубопроводов водоснабжения от коррозии и зарастания.</p><span class="cat-link">Подробнее →</span></div></div>
+        <div class="cat-card" onclick="openProduct('inner')"><div class="ph" data-s="sc-shop" data-img="coat-inner.jpg"></div><div class="cat-body"><h3>Внутреннее антикоррозийное покрытие</h3><p>На основе высоковязких материалов: Amercoat, ТРЭПП, Scotchkote, ПЭП-585.</p><span class="cat-link">Подробнее →</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pipes-sec">
+    <div class="wrap">
+      <div class="sec-label">Трубная продукция</div>
+      <div class="sec-title">Стальные трубы всех видов</div>
+      <p class="pipes-lead">Профильные, бесшовные, электросварные, водогазопроводные, бурильные и НКТ — в наличии и под заказ, с нанесением покрытия.</p>
+      <div class="pipe-grid">
+        <div class="pipe-card" onclick="openProduct('pipes')"><div class="pipe-gost">ГОСТ 8645</div><h3>Профильные трубы</h3><p>Квадратные и прямоугольные профили. Широкий сортамент диаметров и толщин стенки.</p></div>
+        <div class="pipe-card" onclick="openProduct('pipes')"><div class="pipe-gost">ГОСТ 8732</div><h3>Трубы бесшовные</h3><p>Горячедеформированные и холоднодеформированные. Для высокого давления и температуры.</p></div>
+        <div class="pipe-card" onclick="openProduct('pipes')"><div class="pipe-gost">ГОСТ 3262</div><h3>Трубы водогазопроводные</h3><p>Лёгкие, обыкновенные и усиленные. Для систем водоснабжения и газоснабжения.</p></div>
+        <div class="pipe-card" onclick="openProduct('pipes')"><div class="pipe-gost">ГОСТ 10704</div><h3>Трубы электросварные</h3><p>Прямошовные. Диаметр от 10 до 1620 мм. Для магистральных трубопроводов.</p></div>
+        <div class="pipe-card" onclick="openProduct('pipes')"><div class="pipe-gost">ГОСТ Р 51245</div><h3>Трубы бурильные</h3><p>Для буровых скважин нефтяных и газовых. Высокопрочные стали.</p></div>
+        <div class="pipe-card" onclick="openProduct('pipes')"><div class="pipe-gost">ГОСТ 633</div><h3>Насосно-компрессорные трубы НКТ</h3><p>Гладкие и с насаженными муфтами. Для нефтяных и газовых скважин.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-label">Соединительные детали</div><div class="sec-title">Фасонные изделия трубопроводов<br>с покрытием и без</div></div></div>
+      <div class="fit-grid">
+        <div class="fit-card" onclick="openProduct('elbow')"><div class="fit-photo"><svg class="fi"><use href="#i-elbow"/></svg><img src="img/fit-elbow.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Отводы крутоизогнутые</h3><p>Угол поворота 15°, 30°, 45°, 60°, 90°. Бесшовные и сварные, с покрытием и без.</p><div class="tags"><span class="tag">ГОСТ 17375</span><span class="tag">ГОСТ 30753</span></div></div></div>
+        <div class="fit-card" onclick="openProduct('tee')"><div class="fit-photo"><svg class="fi"><use href="#i-tee"/></svg><img src="img/fit-tee.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Тройники стальные</h3><p>Равнопроходные и неравнопроходные. Для разветвления трубопроводных систем, с покрытием и без.</p><div class="tags"><span class="tag">ГОСТ 17376</span></div></div></div>
+        <div class="fit-card" onclick="openProduct('reducer')"><div class="fit-photo"><svg class="fi"><use href="#i-reducer"/></svg><img src="img/fit-reducer.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Переходы концентрические и эксцентрические</h3><p>Для изменения диаметра трубопровода. Штампованные и сварные, с покрытием и без.</p><div class="tags"><span class="tag">ГОСТ 17378</span></div></div></div>
+        <div class="fit-card" onclick="openProduct('cap')"><div class="fit-photo"><svg class="fi"><use href="#i-cap"/></svg><img src="img/fit-cap.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Заглушки эллиптические</h3><p>Для заглушения концов трубопровода и трубных пучков. Стальные.</p><div class="tags"><span class="tag">ГОСТ 17379</span></div></div></div>
+        <div class="fit-card" onclick="openProduct('supports')"><div class="fit-photo"><svg class="fi"><use href="#i-support"/></svg><img src="img/fit-support.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Опоры трубопроводов</h3><p>Неподвижные и подвижные опоры для трубопроводов.</p></div></div>
+        <div class="fit-card" onclick="openProduct('ifs')"><div class="fit-photo"><svg class="fi"><use href="#i-ifs"/></svg><img src="img/fit-ifs.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Изолирующие фланцевые соединения (ИФС)</h3><p>Электроизолирующие соединения для участков трубопроводов.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band"><div class="wrap"><div class="cta-inner">
+    <div class="cta-text"><h2>Нужен расчёт или прайс-лист?</h2><p>Отправим коммерческое предложение в течение часа</p></div>
+    <div class="cta-acts"><a href="tel:+79093101080" class="cta-phone">+7 (909) 310-10-80</a><div class="div-v"></div><a class="btn-cb" href="mailto:mail1@samitek.ru?subject=Расчёт%20стоимости">Рассчитать стоимость</a></div>
+  </div></div></div>
+</div>
+
+<!-- ═══════════ PRODUCT DETAIL (filled by JS) ═══════════ -->
+<div id="page-detail" class="page"><div id="detail-root"></div></div>
+
+<!-- ═══════════ PRODUCTION ═══════════ -->
+<div id="page-production" class="page">
+  <div class="breadcrumbs"><div class="wrap"><span class="lnk" onclick="go('home')">Главная</span><span>›</span><span>Производство</span></div></div>
+  <div class="page-hero"><div class="wrap"><h1>Производство</h1><p>Современное оборудование и уникальные технологии нанесения покрытий на трубопроводную продукцию</p></div></div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-label">Технологический процесс</div><div class="sec-title">Этапы производства</div></div></div>
+      <div class="stages">
+        <div class="stage"><div class="stage-num">01</div><div class="ph" data-s="sc-pipes" data-img="stage-1.jpg"></div><div class="stage-body"><h3>Входной контроль металлопроката</h3><p>Проверка геометрических параметров, качества поверхности и соответствия сертификатам на трубы и фасонные изделия. Контроль химического состава и механических свойств.</p></div></div>
+        <div class="stage"><div class="stage-num">02</div><div class="ph" data-s="sc-shop" data-img="stage-2.jpg"></div><div class="stage-body"><h3>Подготовка поверхности</h3><p>Дробеструйная или пескоструйная обработка поверхности трубы. Достигается степень очистки Sa 2,5 по ISO 8501-1. Шероховатость поверхности Rz 40–70 мкм.</p></div></div>
+        <div class="stage"><div class="stage-num">03</div><div class="ph" data-s="sc-line" data-img="stage-3.jpg"></div><div class="stage-body"><h3>Нанесение грунтовочного слоя</h3><p>Праймер наносится методом безвоздушного распыления или окунания сразу после подготовки поверхности. Контролируется толщина плёнки прибором.</p></div></div>
+        <div class="stage"><div class="stage-num">04</div><div class="ph" data-s="sc-shop" data-img="stage-4.jpg"></div><div class="stage-body"><h3>Нанесение основных слоёв покрытия</h3><p>Нанесение защитного покрытия в 2 или 3 слоя в зависимости от требований проекта. Каждый слой контролируется по толщине и адгезии к предыдущему.</p></div></div>
+        <div class="stage"><div class="stage-num">05</div><div class="ph" data-s="sc-fit" data-img="stage-5.jpg"></div><div class="stage-body"><h3>Контроль качества покрытия</h3><p>100% контроль сплошности покрытия искровым дефектоскопом. Замер адгезии, толщины плёнки, диэлектрической прочности. Оформление сертификата качества.</p></div></div>
+        <div class="stage"><div class="stage-num">06</div><div class="ph" data-s="sc-pipes" data-img="stage-6.jpg"></div><div class="stage-body"><h3>Маркировка и отгрузка</h3><p>Маркировка каждой трубы с указанием диаметра, толщины стенки, типа покрытия и номера партии. Упаковка торцов и подготовка к транспортировке.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-label">Контроль качества</div><div class="sec-title">Система контроля на каждом этапе</div></div></div>
+      <div class="quality-grid">
+        <div class="qual-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><h4>Входной контроль</h4><p>Проверка материалов и труб при поступлении на производство</p></div></div>
+        <div class="qual-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><div><h4>Пооперационный контроль</h4><p>Контроль параметров на каждом этапе нанесения покрытия</p></div></div>
+        <div class="qual-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><div><h4>Приёмо-сдаточные испытания</h4><p>100% контроль сплошности, адгезии и толщины покрытия</p></div></div>
+        <div class="qual-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><div><h4>Сертификат на каждую партию</h4><p>Паспорт качества с результатами испытаний прилагается</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="sec-label">Кейсы</div><div class="sec-title">Наши работы</div></div></div>
+      <div class="case-grid">
+        <div class="case"><div class="ph" data-s="sc-line" data-img="case-1.jpg"></div><div class="case-body"><h3>Наружное покрытие труб</h3><p>Трубы диаметром до 1420 мм. 2- и 3-слойное покрытие по ГОСТ Р 51164-98.</p></div></div>
+        <div class="case"><div class="ph" data-s="sc-pipes" data-img="case-2.jpg"></div><div class="case-body"><h3>Внутреннее ЦП покрытие</h3><p>Трубы диаметром от 100 до 1000 мм для водо- и нефтепроводов.</p></div></div>
+        <div class="case"><div class="ph" data-s="sc-fit" data-img="case-3.jpg"></div><div class="case-body"><h3>Покрытие фасонных изделий</h3><p>Отводы, тройники, переходы и заглушки с антикоррозийным покрытием.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band"><div class="wrap"><div class="cta-inner">
+    <div class="cta-text"><h2>Хотите посетить производство?</h2><p>Организуем экскурсию и расскажем о возможностях сотрудничества</p></div>
+    <div class="cta-acts"><a href="tel:+79093101080" class="cta-phone">+7 (909) 310-10-80</a><div class="div-v"></div><button class="btn-cb" onclick="go('contacts')">Связаться</button></div>
+  </div></div></div>
+</div>
+
+<!-- ═══════════ DOCS ═══════════ -->
+<div id="page-docs" class="page">
+  <div class="breadcrumbs"><div class="wrap"><span class="lnk" onclick="go('home')">Главная</span><span>›</span><span>Документы</span></div></div>
+  <div class="page-hero"><div class="wrap"><h1>Документы и сертификаты</h1><p>Вся необходимая документация, подтверждающая качество нашей продукции</p></div></div>
+  <section class="section"><div class="wrap">
+    <div class="sec-head"><div><div class="sec-label">Сертификаты</div><div class="sec-title">Подтверждение качества</div></div></div>
+    <div class="certs-grid" id="certs"></div>
+  </div></section>
+</div>
+
+<!-- ═══════════ CONTACTS ═══════════ -->
+<div id="page-contacts" class="page">
+  <div class="breadcrumbs"><div class="wrap"><span class="lnk" onclick="go('home')">Главная</span><span>›</span><span>Контакты</span></div></div>
+  <div class="page-hero"><div class="wrap"><h1>Контакты</h1><p>Свяжитесь с нами — ответим на все вопросы в рабочее время</p></div></div>
+  <section class="section"><div class="wrap"><div class="contacts-inner">
+    <div>
+      <div class="contacts-info"><h2>Наши контакты</h2>
+        <div class="cont-rows">
+          <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.27 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6.72 6.72l1.73-1.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 15.92z"/></svg></div>
+            <div class="cont-row-body"><h4>Телефон</h4><a href="tel:+79093101080">+7 (909) 310-10-80</a><br><a href="tel:+78559524343">+7 (85595) 2-43-43</a></div></div>
+          <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg></div>
+            <div class="cont-row-body"><h4>E-mail</h4><a href="mailto:rnkm@bk.ru">rnkm@bk.ru</a><br><a href="mailto:info@samitek.ru">info@samitek.ru</a><br><a href="mailto:mail1@samitek.ru">mail1@samitek.ru</a></div></div>
+          <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="cont-row-body"><h4>Адрес</h4><p>г. Лениногорск, ул. Камала, 4<br>Республика Татарстан</p></div></div>
+          <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div class="cont-row-body"><h4>Режим работы</h4><p>Понедельник – Пятница: 8:00 – 17:00<br>Суббота, Воскресенье: выходной</p></div></div>
+        </div>
+      </div>
+      <div class="map-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>г. Лениногорск, ул. Камала, 4</span></div>
+    </div>
+    <div class="cont-form">
+      <h3>Написать нам</h3><p class="cf-sub">Ответим в течение рабочего дня</p>
+      <div class="fg"><input type="text" placeholder="Ваше имя *"></div>
+      <div class="fg"><input type="tel" placeholder="Телефон *" data-req></div>
+      <div class="fg"><input type="email" placeholder="E-mail"></div>
+      <div class="fg"><input type="text" placeholder="Компания"></div>
+      <div class="fg"><select><option value="" disabled selected>Тема обращения</option><option>Покрытие труб</option><option>Трубная продукция</option><option>Фасонные изделия, опоры, ИФС</option><option>Коммерческое предложение</option><option>Другое</option></select></div>
+      <div class="fg"><textarea placeholder="Сообщение"></textarea></div>
+      <button class="f-submit" onclick="sendForm(this)">Отправить сообщение</button>
+      <p class="f-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
+    </div>
+  </div></div></section>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer"><div class="wrap">
+  <div class="footer-main">
+    <div>
+      <div class="logo" onclick="go('home')" style="padding:0">
+        <div class="logo-mark">С</div>
+        <div><div class="logo-name">САМИТЭК</div><div class="logo-sub">Покрытия для труб</div></div>
+      </div>
+      <p class="footer-about">Производство труб и фасонной продукции с антикоррозийными покрытиями. Более 20 лет на рынке.</p>
+      <div class="footer-contacts">
+        <div class="fc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.27 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6.72 6.72l1.73-1.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 15.92z"/></svg><span><a href="tel:+79093101080">+7 (909) 310-10-80</a><br><a href="tel:+78559524343">+7 (85595) 2-43-43</a></span></div>
+        <div class="fc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg><span><a href="mailto:rnkm@bk.ru">rnkm@bk.ru</a><br><a href="mailto:info@samitek.ru">info@samitek.ru</a></span></div>
+        <div class="fc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>г. Лениногорск, ул. Камала, 4</span></div>
+      </div>
+    </div>
+    <div class="f-col"><h4>Продукция</h4><ul class="f-links">
+      <li><span onclick="openProduct('antikor')">Наружное антикоррозийное покрытие</span></li>
+      <li><span onclick="openProduct('epoxy')">Эпоксидное покрытие труб</span></li>
+      <li><span onclick="openProduct('vcp')">Внутреннее ЦП покрытие</span></li>
+      <li><span onclick="openProduct('pipes')">Трубная продукция</span></li>
+      <li><span onclick="go('products')">Соединительные детали</span></li>
+    </ul></div>
+    <div class="f-col"><h4>Компания</h4><ul class="f-links">
+      <li><span onclick="go('production')">Производство</span></li>
+      <li><span onclick="go('docs')">Сертификаты</span></li>
+      <li><span onclick="go('contacts')">Контакты</span></li>
+    </ul></div>
+    <div class="f-col"><h4>Связаться</h4>
+      <div style="font-size:13px;color:rgba(255,255,255,.55);line-height:1.9">
+        <div>Пн–Пт: 8:00 – 17:00</div>
+        <div style="margin:12px 0"><a href="tel:+79093101080" style="color:#F59A6B;font-family:'Oswald',sans-serif;font-size:18px">+7 (909) 310-10-80</a></div>
+        <button class="btn-cb" onclick="go('contacts')">Написать нам</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 ООО «Самитэк». Все права защищены.</span><span class="footer-priv">Политика конфиденциальности</span></div>
+</div></footer>
+
+<script>
+const MAIL = 'mail1@samitek.ru';
+const pages = ['home','products','detail','production','docs','contacts'];
+const navMap = {detail:'products'};
+function go(id){
+  pages.forEach(p=>{const e=document.getElementById('page-'+p); if(e) e.classList.remove('active');});
+  const t=document.getElementById('page-'+id); if(t) t.classList.add('active');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.remove('active'));
+  const n=document.getElementById('nav-'+(navMap[id]||id)); if(n) n.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* photo blocks: built-in artwork + optional real photo from img/ */
+function hydrate(root){
+  (root||document).querySelectorAll('.ph[data-s]').forEach(el=>{
+    if(el.dataset.done) return; el.dataset.done=1;
+    let h='<svg class="ph-art" preserveAspectRatio="xMidYMid slice"><use href="#'+el.dataset.s+'"/></svg>';
+    if(el.dataset.img) h+='<img src="img/'+el.dataset.img+'" alt="" onerror="this.remove()">';
+    el.insertAdjacentHTML('afterbegin',h);
+  });
+}
+
+/* forms -> prefilled e-mail to mail1@samitek.ru */
+function sendForm(btn){
+  const box=btn.closest('.form-card,.cont-form'); let ok=true, lines=[];
+  box.querySelectorAll('input,select,textarea').forEach(f=>{
+    f.classList.remove('err');
+    const v=(f.value||'').trim();
+    if(f.hasAttribute('data-req') && !v){f.classList.add('err'); ok=false;}
+    const label=f.placeholder||(f.options&&f.options[0].text)||'';
+    if(v) lines.push(label.replace(' *','')+': '+v);
+  });
+  if(!ok) return;
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Заявка с сайта Самитэк')+'&body='+encodeURIComponent(lines.join('\n'));
+}
+
+/* product data */
+const DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+const P={
+ antikor:{t:'Наружное антикоррозийное покрытие',s:'2- и 3-слойное по ГОСТ Р 51164-98 и ГОСТ 9.602-2005, включая УС-покрытие',scene:'sc-line',img:'coat-outer.jpg',
+  specs:[['Тип покрытия','2-слойное, 3-слойное'],['Исполнение','Нормальное, усиленное'],['Диаметр трубы','от 57 до 1420 мм'],['Толщина покрытия','2,2 – 5,5 мм'],['Рабочая температура','до +60°C'],['Срок службы','не менее 30 лет']],
+  d:['<h2>Описание</h2><p>Наружное антикоррозийное покрытие применяется для защиты стальных трубопроводов подземной и надземной прокладки от почвенной коррозии и коррозии блуждающими токами.</p><p>Компания наносит покрытие следующих типов:</p><ul><li>2-слойное (нормального и усиленного типа) — ГОСТ Р 51164-98</li><li>3-слойное (нормального и усиленного типа) — ГОСТ Р 51164-98</li><li>Покрытие по ГОСТ 9.602-2005 для подземных сооружений</li><li>УС-покрытие</li></ul><h2>Материалы покрытия</h2><p>Используются проверенные марки: <strong>Amercoat</strong>, <strong>ТРЭПП</strong>, <strong>Scotchkote</strong> — все материалы имеют необходимые сертификаты и разрешения.</p>'],
+  g:['ГОСТ Р 51164-98 Трубопроводы стальные магистральные','ГОСТ 9.602-2005 Защита от коррозии подземных сооружений']},
+ epoxy:{t:'Наружное эпоксидное покрытие труб',s:'Защита наружной поверхности стальных труб эпоксидными материалами',scene:'sc-shop',img:'coat-epoxy.jpg',
+  specs:[['Назначение','Защита наружной поверхности труб'],['Подготовка поверхности','Sa 2,5 по ISO 8501-1'],['Контроль сплошности','100%, искровой дефектоскоп'],['Параметры и материалы','Уточняются при заказе']],
+  d:['<h2>Описание</h2><p>Эпоксидное покрытие наносится на наружную поверхность стальных труб после дробеструйной подготовки. Каждая труба проходит контроль толщины, адгезии и сплошности покрытия.</p><p>Подбор материала и толщины покрытия выполняется под условия эксплуатации объекта. Для расчёта стоимости и сроков отправьте параметры (диаметр, длина, условия эксплуатации) на нашу почту.</p>'],g:[]},
+ vcp:{t:'Внутреннее цементно-песчаное покрытие',s:'Защита внутренней поверхности трубопроводов от коррозии и зарастания',scene:'sc-pipes',img:'coat-cement.jpg',
+  specs:[['Технические условия','ТУ 1390-003-61829333-12'],['Диаметр труб','от 100 до 1000 мм'],['Способ нанесения','Центробежный'],['Применение','Водо- и нефтепроводы']],
+  d:['<h2>Описание</h2><p>Цементно-песчаное покрытие защищает внутреннюю поверхность трубопроводов от коррозии и зарастания отложениями. Наносится специализированным центробежным агрегатом на трубы диаметром от 100 до 1000 мм.</p><p>Применяется для трубопроводов водоснабжения и нефтепроводов. Качество покрытия контролируется на каждой партии.</p>'],
+  g:['ТУ 1390-003-61829333-12 Внутреннее цементно-песчаное покрытие']},
+ inner:{t:'Внутреннее антикоррозийное покрытие',s:'Нанесение внутреннего антикоррозийного покрытия на основе высоковязких материалов',scene:'sc-shop',img:'coat-inner.jpg',
+  specs:[['Технические условия','ТУ 1390-001-61829333-12'],['Основа покрытия','Высоковязкие материалы'],['Материалы','Amercoat, ТРЭПП, Scotchkote, ПЭП-585'],['Применение','Нефтепроводы']],
+  d:['<h2>Описание</h2><p>Внутреннее антикоррозийное покрытие на основе высоковязких материалов защищает трубопроводы от коррозионного воздействия транспортируемой среды и продлевает срок службы трубы.</p><p>Используются материалы Amercoat, ТРЭПП, Scotchkote и ПЭП-585.</p>'],
+  g:['ТУ 1390-001-61829333-12 Внутреннее антикоррозийное покрытие']},
+ service:{t:'Покрытие труб заказчика',s:'Услуги по нанесению УС-покрытия на трубы заказчика',scene:'sc-line',img:'customer.jpg',specs:[],
+  d:['<h2>Описание</h2><p>Выполняем нанесение УС-покрытия на трубы заказчика (давальческая схема): принимаем трубы, готовим поверхность, наносим покрытие и выдаём продукцию с сертификатом качества.</p><p>Для расчёта стоимости и сроков отправьте параметры заказа на почту или позвоните нам.</p>'],g:[]},
+ pipes:{t:'Трубная продукция',s:'Стальные трубы всех видов — в наличии и под заказ, с нанесением покрытия',scene:'sc-pipes',img:'pipes-steel.jpg',icon:'i-pipes',specs:[],
+  d:['<h2>Сортамент</h2><ul><li><strong>ГОСТ 8645</strong> — профильные трубы: квадратные и прямоугольные профили</li><li><strong>ГОСТ 8732</strong> — трубы бесшовные горячедеформированные</li><li><strong>ГОСТ 3262</strong> — трубы водогазопроводные: лёгкие, обыкновенные, усиленные</li><li><strong>ГОСТ 10704</strong> — трубы электросварные прямошовные, диаметр от 10 до 1620 мм</li><li><strong>ГОСТ Р 51245</strong> — трубы бурильные для нефтяных и газовых скважин</li><li><strong>ГОСТ 633</strong> — насосно-компрессорные трубы (НКТ), гладкие и с муфтами</li></ul><p style="margin-top:14px">Трубы поставляются как с нанесением антикоррозийного покрытия, так и без него.</p>'],
+  g:['ГОСТ 8645','ГОСТ 8732','ГОСТ 3262','ГОСТ 10704','ГОСТ Р 51245','ГОСТ 633']},
+ elbow:{t:'Отводы крутоизогнутые',s:'Бесшовные и сварные, с антикоррозийным покрытием и без',icon:'i-elbow',specs:[['Угол поворота','15°, 30°, 45°, 60°, 90°'],['Исполнение','Бесшовные, сварные'],['Покрытие','С антикоррозийным покрытием и без']],
+  d:['<h2>Описание</h2><p>Отводы крутоизогнутые применяются для изменения направления трубопровода. Выпускаются с углом поворота 15°, 30°, 45°, 60° и 90°, бесшовные и сварные. По заказу наносится антикоррозийное покрытие.</p>'],g:['ГОСТ 17375','ГОСТ 30753']},
+ tee:{t:'Тройники стальные',s:'Равнопроходные и неравнопроходные',icon:'i-tee',specs:[['Тип','Равнопроходные, неравнопроходные'],['Покрытие','С антикоррозийным покрытием и без']],
+  d:['<h2>Описание</h2><p>Стальные тройники предназначены для разветвления трубопроводных систем. Поставляются с антикоррозийным покрытием и без него.</p>'],g:['ГОСТ 17376']},
+ reducer:{t:'Переходы концентрические и эксцентрические',s:'Для изменения диаметра трубопровода',icon:'i-reducer',specs:[['Тип','Концентрические, эксцентрические'],['Исполнение','Штампованные, сварные'],['Покрытие','С антикоррозийным покрытием и без']],
+  d:['<h2>Описание</h2><p>Переходы используются для изменения диаметра трубопровода. Штампованные и сварные, концентрические и эксцентрические, с покрытием и без.</p>'],g:['ГОСТ 17378']},
+ cap:{t:'Заглушки эллиптические',s:'Для заглушения концов трубопровода и трубных пучков',icon:'i-cap',specs:[['Материал','Сталь'],['Покрытие','С антикоррозийным покрытием и без']],
+  d:['<h2>Описание</h2><p>Эллиптические заглушки закрывают концы трубопровода и трубных пучков. Стальные, по ГОСТ 17379, с покрытием и без.</p>'],g:['ГОСТ 17379']},
+ supports:{t:'Опоры трубопроводов',s:'Неподвижные и подвижные опоры для трубопроводов',icon:'i-support',specs:[['Типы','Неподвижные, подвижные'],['Ассортимент и размеры','Уточняются при заказе']],
+  d:['<h2>Описание</h2><p>Опоры воспринимают нагрузку от трубопровода и фиксируют его положение. Ассортимент, типоразмеры и условия поставки уточняйте у менеджера.</p>'],g:[]},
+ ifs:{t:'Изолирующие фланцевые соединения (ИФС)',s:'Электроизолирующие соединения для участков трубопроводов',icon:'i-ifs',specs:[['Назначение','Электрическая изоляция участков трубопровода'],['Ассортимент и размеры','Уточняются при заказе']],
+  d:['<h2>Описание</h2><p>Изолирующие фланцевые соединения устанавливаются на трубопроводах для электрического разделения участков, в том числе при электрохимической защите. Типоразмеры и условия поставки уточняйте у менеджера.</p>'],g:[]}
+};
+
+function openProduct(id){
+  const p=P[id]; if(!p) return;
+  const media = p.icon
+    ? '<div class="d-ico"><svg><use href="#'+p.icon+'"/></svg></div>'
+    : '<div class="ph d-ph" data-s="'+p.scene+'" data-img="'+(p.img||'')+'"></div>';
+  const specs = p.specs.length ? '<div class="prod-specs"><h4>Технические характеристики</h4>'+p.specs.map(r=>'<div class="spec-row"><span class="spec-key">'+r[0]+'</span><span class="spec-val">'+r[1]+'</span></div>').join('')+'</div>' : '';
+  const gosts = p.g.length ? '<div class="sidebar-gosts"><h4>Нормативная база</h4>'+p.g.map(x=>'<div class="gost-item">'+DOC+x+'</div>').join('')+'</div>' : '';
+  document.getElementById('detail-root').innerHTML =
+   '<div class="breadcrumbs"><div class="wrap"><span class="lnk" onclick="go(\'home\')">Главная</span><span>›</span><span class="lnk" onclick="go(\'products\')">Продукция</span><span>›</span><span>'+p.t+'</span></div></div>'+
+   '<div class="page-hero"><div class="wrap"><h1>'+p.t+'</h1><p>'+p.s+'</p></div></div>'+
+   '<section class="section"><div class="wrap"><div class="prod-detail"><div>'+media+specs+'<div class="prod-desc">'+p.d.join('')+'</div></div>'+
+   '<div class="prod-sidebar"><div class="sidebar-card"><h4>Рассчитать стоимость</h4><p>Отправьте параметры заказа — рассчитаем стоимость и сроки</p><a class="btn-primary" href="mailto:'+MAIL+'?subject='+encodeURIComponent('Расчёт: '+p.t)+'">Рассчитать стоимость</a><a href="tel:+79093101080" class="sidebar-phone">+7 (909) 310-10-80</a></div>'+gosts+'</div></div></div></section>';
+  hydrate(document.getElementById('detail-root'));
+  go('detail');
+}
+
+/* docs */
+(function(){
+  const c=[['Сертификат на ЦП покрытие','ТУ 1390-003-61829333-12'],['ГОСТ Р 51164-98','Наружное антикоррозийное покрытие'],['ГОСТ 17375','Отводы крутоизогнутые'],['ГОСТ 9.602-2005','Подземные сооружения'],['ТУ 1390-001-61829333-12','Внутреннее антикоррозийное покрытие'],['Сертификат на трубы НКТ','ГОСТ 633-80'],['Разрешение Ростехнадзора','Применение в нефтяной отрасли'],['Санитарно-эпидемиол. заключение','Для систем водоснабжения']];
+  document.getElementById('certs').innerHTML=c.map(x=>'<div class="cert-card"><div class="cert-icon">'+DOC+'</div><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div>').join('');
+})();
+hydrate();
+</script>
+</body>
+</html>
