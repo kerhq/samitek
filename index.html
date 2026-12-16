@@ -125,14 +125,13 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
 .contact-block a{color:#F59A6B;font-weight:600}
 .contact-block a.email{color:rgba(255,255,255,.7);font-weight:400}
 
-/* geo band: text spans exactly the width of the main content */
-.geo-band{background:var(--navy);border-top:1px solid rgba(255,255,255,.08);padding:26px 0}
-.geo-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.geo-text .geo-lbl{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-l);margin-bottom:4px}
-.geo-text .geo-h{font-family:'Oswald',sans-serif;font-size:22px;color:#fff;font-weight:500}
-.geo-chips{display:flex;gap:10px;flex-wrap:wrap}
-.geo-chip{border:1px solid rgba(169,204,242,.5);color:#fff;font-size:14px;font-weight:500;padding:8px 18px;background:rgba(47,109,184,.25)}
-
+/* geo band: three phrases, equal columns, centred */
+.geo-band{background:var(--navy);border-top:1px solid rgba(255,255,255,.08);padding:34px 0}
+.geo-inner{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:center}
+.geo-item{font-family:'Oswald',sans-serif;font-size:22px;font-weight:500;color:#fff;text-align:center;letter-spacing:.3px;padding:6px 12px;line-height:1.3}
+.geo-item+.geo-item{border-left:1px solid rgba(169,204,242,.3)}
+.geo-link{color:#F59A6B;cursor:pointer}
+.geo-link:hover{color:#fff}
 .cta-band{background:var(--navy);padding:52px 0}
 .cta-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}
 .cta-text h2{font-family:'Oswald',sans-serif;font-size:28px;color:#fff;margin-bottom:6px;font-weight:600}
@@ -269,6 +268,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
   nav{order:3;width:100%;overflow-x:auto}
   .h-cta{border-left:none}
   .hero-inner,.about-inner,.prod-detail,.contacts-inner{grid-template-columns:1fr;gap:32px}
+  .geo-inner{grid-template-columns:1fr}.geo-item+.geo-item{border-left:none;border-top:1px solid rgba(169,204,242,.3);padding-top:16px}
   .tile-grid,.cat-grid,.pipe-grid,.fit-grid,.case-grid,.quality-grid{grid-template-columns:1fr}
   .certs-grid,.stats-band .wrap{grid-template-columns:repeat(2,1fr)}
   .footer-main{grid-template-columns:1fr 1fr}
@@ -392,13 +392,12 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
     <a id="nav-home" onclick="go('home')" class="active">Главная</a>
     <a id="nav-products" onclick="go('products')">Продукция</a>
     <a id="nav-production" onclick="go('production')">Производство</a>
-    <a id="nav-docs" onclick="go('docs')">Документы</a>
     <a id="nav-contacts" onclick="go('contacts')">Контакты</a>
   </nav>
   <div class="h-cta">
     <div class="h-contact">
       <a href="tel:+79093101080" class="h-phone">+7 (909) 310-10-80</a>
-      <a href="mailto:rnkm@bk.ru" class="h-mail">rnkm@bk.ru</a>
+      <a href="mailto:info@samitek.ru" class="h-mail">info@samitek.ru</a>
     </div>
     <button class="btn-cb" onclick="go('contacts')">Оставить заявку</button>
   </div>
@@ -427,7 +426,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
         <p class="fc-sub">Ответим в течение 30 минут</p>
         <div class="fg"><input type="text" placeholder="Ваше имя"></div>
         <div class="fg"><input type="tel" placeholder="Телефон *" data-req></div>
-        <div class="fg"><select><option value="" disabled selected>Тип продукции</option><option>Наружное антикоррозийное покрытие</option><option>Наружное эпоксидное покрытие</option><option>Внутреннее ЦП покрытие</option><option>Внутреннее антикоррозийное покрытие</option><option>Фасонные изделия трубопровода</option><option>Опоры / ИФС</option></select></div>
+        <div class="fg"><select><option value="" disabled selected>Тип продукции</option><option>Наружное антикоррозийное покрытие</option><option>Наружное эпоксидное покрытие</option><option>Внутреннее ЦП покрытие</option><option>Внутреннее антикоррозийное покрытие</option><option>Фасонные изделия трубопровода</option><option>Скользящие опоры / ИФС</option></select></div>
         <div class="fg"><input type="email" placeholder="E-mail"></div>
         <button class="f-submit" onclick="sendForm(this)">Отправить заявку →</button>
         <p class="f-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
@@ -453,7 +452,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
         <div class="tile ph" data-s="sc-shop" data-img="coat-epoxy.jpg" onclick="openProduct('epoxy')"><div class="tile-body"><h3>Наружное эпоксидное покрытие труб</h3><p>Защита наружной поверхности стальных труб эпоксидными материалами.</p><span class="more">Подробнее →</span></div></div>
         <div class="tile ph" data-s="sc-pipes" data-img="coat-cement.jpg" onclick="openProduct('vcp')"><div class="tile-body"><h3>Внутреннее ЦП покрытие</h3><p>По ТУ 1390-003-61829333-12. Для водо- и нефтепроводов.</p><span class="more">Подробнее →</span></div></div>
         <div class="tile ph" data-s="sc-shop" data-img="coat-inner.jpg" onclick="openProduct('inner')"><div class="tile-body"><h3>Внутреннее антикоррозийное покрытие</h3><p>Нанесение внутреннего антикоррозийного покрытия на основе высоковязких материалов.</p><span class="more">Подробнее →</span></div></div>
-        <div class="tile ph" data-s="sc-fit" data-img="fittings.jpg" onclick="openProduct('elbow')"><div class="tile-body"><h3>Фасонные изделия трубопровода</h3><p>Отводы, переходы, тройники, заглушки по ГОСТ 17375, 30753 — с покрытием и без.</p><span class="more">Подробнее →</span></div></div>
+        <div class="tile ph" data-s="sc-fit" data-img="fittings.jpg" onclick="openProduct('elbow')"><div class="tile-body"><h3>Фасонные изделия трубопровода</h3><p>Отводы, переходы, тройники, заглушки по ГОСТ 17375, 30753 — стальные и с наружной изоляцией.</p><span class="more">Подробнее →</span></div></div>
         <div class="tile ph" data-s="sc-line" data-img="customer.jpg" onclick="openProduct('service')"><div class="tile-body"><h3>Покрытие труб заказчика</h3><p>Услуги по нанесению УС-покрытия на трубы заказчика.</p><span class="more">Подробнее →</span></div></div>
       </div>
     </div>
@@ -469,7 +468,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
         <div class="feat-list">
           <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Современное оборудование и инновационные материалы</span></div>
           <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Полный цикл производства — от нанесения до монтажа</span></div>
-          <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Соответствие ГОСТ и СНиП, наличие сертификатов</span></div>
+          <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Соответствие ГОСТ, наличие сертификатов</span></div>
           <div class="feat"><div class="feat-chk"><svg viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 5.5 4 8.5 10 2.5"/></svg></div><span>Доставка в регионы России и ближнего зарубежья, профессиональная поддержка</span></div>
         </div>
       </div>
@@ -486,8 +485,9 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
   </section>
 
   <div class="geo-band"><div class="wrap"><div class="geo-inner">
-    <div class="geo-text"><div class="geo-lbl">Поставки</div><div class="geo-h">Во все регионы России и ближнего зарубежья</div></div>
-    <div class="geo-chips"><span class="geo-chip">Россия</span><span class="geo-chip">Казахстан</span><span class="geo-chip">Беларусь</span><span class="geo-chip">СНГ</span></div>
+    <div class="geo-item">Доставка транспортом компании</div>
+    <div class="geo-item">Самовывоз готовой продукции</div>
+    <a class="geo-item geo-link" onclick="go('contacts')">Полный список географии поставок</a>
   </div></div></div>
 
   <div class="calc-band"><div class="wrap">
@@ -532,13 +532,13 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
 
   <section class="section">
     <div class="wrap">
-      <div class="sec-head"><div><div class="sec-label">Соединительные детали</div><div class="sec-title">Фасонные изделия трубопроводов<br>с покрытием и без</div></div></div>
+      <div class="sec-head"><div><div class="sec-label">Соединительные детали</div><div class="sec-title">Фасонные изделия трубопроводов</div></div></div>
       <div class="fit-grid">
-        <div class="fit-card" onclick="openProduct('elbow')"><div class="fit-photo"><svg class="fi"><use href="#i-elbow"/></svg><img src="img/fit-elbow.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Отводы крутоизогнутые</h3><p>Угол поворота 15°, 30°, 45°, 60°, 90°. Бесшовные и сварные, с покрытием и без.</p><div class="tags"><span class="tag">ГОСТ 17375</span><span class="tag">ГОСТ 30753</span></div></div></div>
-        <div class="fit-card" onclick="openProduct('tee')"><div class="fit-photo"><svg class="fi"><use href="#i-tee"/></svg><img src="img/fit-tee.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Тройники стальные</h3><p>Равнопроходные и неравнопроходные. Для разветвления трубопроводных систем, с покрытием и без.</p><div class="tags"><span class="tag">ГОСТ 17376</span></div></div></div>
-        <div class="fit-card" onclick="openProduct('reducer')"><div class="fit-photo"><svg class="fi"><use href="#i-reducer"/></svg><img src="img/fit-reducer.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Переходы концентрические и эксцентрические</h3><p>Для изменения диаметра трубопровода. Штампованные и сварные, с покрытием и без.</p><div class="tags"><span class="tag">ГОСТ 17378</span></div></div></div>
+        <div class="fit-card" onclick="openProduct('elbow')"><div class="fit-photo"><svg class="fi"><use href="#i-elbow"/></svg><img src="img/fit-elbow.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Отводы крутоизогнутые</h3><p>Угол поворота 15°, 30°, 45°, 60°, 90°. Бесшовные и сварные, стальные и с наружной изоляцией.</p><div class="tags"><span class="tag">ГОСТ 17375</span><span class="tag">ГОСТ 30753</span></div></div></div>
+        <div class="fit-card" onclick="openProduct('tee')"><div class="fit-photo"><svg class="fi"><use href="#i-tee"/></svg><img src="img/fit-tee.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Тройники стальные</h3><p>Равнопроходные и неравнопроходные. Для разветвления трубопроводных систем, стальные и с наружной изоляцией.</p><div class="tags"><span class="tag">ГОСТ 17376</span></div></div></div>
+        <div class="fit-card" onclick="openProduct('reducer')"><div class="fit-photo"><svg class="fi"><use href="#i-reducer"/></svg><img src="img/fit-reducer.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Переходы концентрические и эксцентрические</h3><p>Для изменения диаметра трубопровода. Штампованные и сварные, стальные и с наружной изоляцией.</p><div class="tags"><span class="tag">ГОСТ 17378</span></div></div></div>
         <div class="fit-card" onclick="openProduct('cap')"><div class="fit-photo"><svg class="fi"><use href="#i-cap"/></svg><img src="img/fit-cap.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Заглушки эллиптические</h3><p>Для заглушения концов трубопровода и трубных пучков. Стальные.</p><div class="tags"><span class="tag">ГОСТ 17379</span></div></div></div>
-        <div class="fit-card" onclick="openProduct('supports')"><div class="fit-photo"><svg class="fi"><use href="#i-support"/></svg><img src="img/fit-support.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Опоры трубопроводов</h3><p>Неподвижные и подвижные опоры для трубопроводов.</p></div></div>
+        <div class="fit-card" onclick="openProduct('supports')"><div class="fit-photo"><svg class="fi"><use href="#i-support"/></svg><img src="img/fit-support.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Скользящие опоры</h3><p>Хомутовые соединения для прокладки трубопроводов канальным или наземным способом.</p></div></div>
         <div class="fit-card" onclick="openProduct('ifs')"><div class="fit-photo"><svg class="fi"><use href="#i-ifs"/></svg><img src="img/fit-ifs.jpg" alt="" onerror="this.remove()"></div><div class="cat-body"><h3>Изолирующие фланцевые соединения (ИФС)</h3><p>Электроизолирующие соединения для участков трубопроводов.</p></div></div>
       </div>
     </div>
@@ -601,16 +601,6 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
   </div></div></div>
 </div>
 
-<!-- ═══════════ DOCS ═══════════ -->
-<div id="page-docs" class="page">
-  <div class="breadcrumbs"><div class="wrap"><span class="lnk" onclick="go('home')">Главная</span><span>›</span><span>Документы</span></div></div>
-  <div class="page-hero"><div class="wrap"><h1>Документы и сертификаты</h1><p>Вся необходимая документация, подтверждающая качество нашей продукции</p></div></div>
-  <section class="section"><div class="wrap">
-    <div class="sec-head"><div><div class="sec-label">Сертификаты</div><div class="sec-title">Подтверждение качества</div></div></div>
-    <div class="certs-grid" id="certs"></div>
-  </div></section>
-</div>
-
 <!-- ═══════════ CONTACTS ═══════════ -->
 <div id="page-contacts" class="page">
   <div class="breadcrumbs"><div class="wrap"><span class="lnk" onclick="go('home')">Главная</span><span>›</span><span>Контакты</span></div></div>
@@ -622,7 +612,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
           <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.27 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6.72 6.72l1.73-1.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 15.92z"/></svg></div>
             <div class="cont-row-body"><h4>Телефон</h4><a href="tel:+79093101080">+7 (909) 310-10-80</a><br><a href="tel:+78559524343">+7 (85595) 2-43-43</a></div></div>
           <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg></div>
-            <div class="cont-row-body"><h4>E-mail</h4><a href="mailto:rnkm@bk.ru">rnkm@bk.ru</a><br><a href="mailto:info@samitek.ru">info@samitek.ru</a><br><a href="mailto:mail1@samitek.ru">mail1@samitek.ru</a></div></div>
+            <div class="cont-row-body"><h4>E-mail</h4><a href="mailto:info@samitek.ru">info@samitek.ru</a><br><a href="mailto:mail1@samitek.ru">mail1@samitek.ru</a></div></div>
           <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
             <div class="cont-row-body"><h4>Адрес</h4><p>г. Лениногорск, ул. Камала, 4<br>Республика Татарстан</p></div></div>
           <div class="cont-row"><div class="cont-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
@@ -637,7 +627,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
       <div class="fg"><input type="tel" placeholder="Телефон *" data-req></div>
       <div class="fg"><input type="email" placeholder="E-mail"></div>
       <div class="fg"><input type="text" placeholder="Компания"></div>
-      <div class="fg"><select><option value="" disabled selected>Тема обращения</option><option>Покрытие труб</option><option>Трубная продукция</option><option>Фасонные изделия, опоры, ИФС</option><option>Коммерческое предложение</option><option>Другое</option></select></div>
+      <div class="fg"><select><option value="" disabled selected>Тема обращения</option><option>Покрытие труб</option><option>Трубная продукция</option><option>Фасонные изделия, скользящие опоры, ИФС</option><option>Коммерческое предложение</option><option>Другое</option></select></div>
       <div class="fg"><textarea placeholder="Сообщение"></textarea></div>
       <button class="f-submit" onclick="sendForm(this)">Отправить сообщение</button>
       <p class="f-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности</p>
@@ -656,7 +646,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
       <p class="footer-about">Производство труб и фасонной продукции с антикоррозийными покрытиями. Более 20 лет на рынке.</p>
       <div class="footer-contacts">
         <div class="fc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.27 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 6.72 6.72l1.73-1.73a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 23 15.92z"/></svg><span><a href="tel:+79093101080">+7 (909) 310-10-80</a><br><a href="tel:+78559524343">+7 (85595) 2-43-43</a></span></div>
-        <div class="fc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg><span><a href="mailto:rnkm@bk.ru">rnkm@bk.ru</a><br><a href="mailto:info@samitek.ru">info@samitek.ru</a></span></div>
+        <div class="fc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg><span><a href="mailto:info@samitek.ru">info@samitek.ru</a></span></div>
         <div class="fc-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>г. Лениногорск, ул. Камала, 4</span></div>
       </div>
     </div>
@@ -669,7 +659,6 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
     </ul></div>
     <div class="f-col"><h4>Компания</h4><ul class="f-links">
       <li><span onclick="go('production')">Производство</span></li>
-      <li><span onclick="go('docs')">Сертификаты</span></li>
       <li><span onclick="go('contacts')">Контакты</span></li>
     </ul></div>
     <div class="f-col"><h4>Связаться</h4>
@@ -685,7 +674,7 @@ nav a:hover,nav a.active{color:#fff;border-bottom-color:var(--orange)}
 
 <script>
 const MAIL = 'mail1@samitek.ru';
-const pages = ['home','products','detail','production','docs','contacts'];
+const pages = ['home','products','detail','production','contacts'];
 const navMap = {detail:'products'};
 function go(id){
   pages.forEach(p=>{const e=document.getElementById('page-'+p); if(e) e.classList.remove('active');});
@@ -742,16 +731,16 @@ const P={
  pipes:{t:'Трубная продукция',s:'Стальные трубы всех видов — в наличии и под заказ, с нанесением покрытия',scene:'sc-pipes',img:'pipes-steel.jpg',icon:'i-pipes',specs:[],
   d:['<h2>Сортамент</h2><ul><li><strong>ГОСТ 8645</strong> — профильные трубы: квадратные и прямоугольные профили</li><li><strong>ГОСТ 8732</strong> — трубы бесшовные горячедеформированные</li><li><strong>ГОСТ 3262</strong> — трубы водогазопроводные: лёгкие, обыкновенные, усиленные</li><li><strong>ГОСТ 10704</strong> — трубы электросварные прямошовные, диаметр от 10 до 1620 мм</li><li><strong>ГОСТ Р 51245</strong> — трубы бурильные для нефтяных и газовых скважин</li><li><strong>ГОСТ 633</strong> — насосно-компрессорные трубы (НКТ), гладкие и с муфтами</li></ul><p style="margin-top:14px">Трубы поставляются как с нанесением антикоррозийного покрытия, так и без него.</p>'],
   g:['ГОСТ 8645','ГОСТ 8732','ГОСТ 3262','ГОСТ 10704','ГОСТ Р 51245','ГОСТ 633']},
- elbow:{t:'Отводы крутоизогнутые',s:'Бесшовные и сварные, с антикоррозийным покрытием и без',icon:'i-elbow',specs:[['Угол поворота','15°, 30°, 45°, 60°, 90°'],['Исполнение','Бесшовные, сварные'],['Покрытие','С антикоррозийным покрытием и без']],
+ elbow:{t:'Отводы крутоизогнутые',s:'Бесшовные и сварные, стальные и с наружной изоляцией',icon:'i-elbow',specs:[['Угол поворота','15°, 30°, 45°, 60°, 90°'],['Исполнение','Бесшовные, сварные'],['Исполнение','Стальные и с наружной изоляцией']],
   d:['<h2>Описание</h2><p>Отводы крутоизогнутые применяются для изменения направления трубопровода. Выпускаются с углом поворота 15°, 30°, 45°, 60° и 90°, бесшовные и сварные. По заказу наносится антикоррозийное покрытие.</p>'],g:['ГОСТ 17375','ГОСТ 30753']},
- tee:{t:'Тройники стальные',s:'Равнопроходные и неравнопроходные',icon:'i-tee',specs:[['Тип','Равнопроходные, неравнопроходные'],['Покрытие','С антикоррозийным покрытием и без']],
-  d:['<h2>Описание</h2><p>Стальные тройники предназначены для разветвления трубопроводных систем. Поставляются с антикоррозийным покрытием и без него.</p>'],g:['ГОСТ 17376']},
- reducer:{t:'Переходы концентрические и эксцентрические',s:'Для изменения диаметра трубопровода',icon:'i-reducer',specs:[['Тип','Концентрические, эксцентрические'],['Исполнение','Штампованные, сварные'],['Покрытие','С антикоррозийным покрытием и без']],
-  d:['<h2>Описание</h2><p>Переходы используются для изменения диаметра трубопровода. Штампованные и сварные, концентрические и эксцентрические, с покрытием и без.</p>'],g:['ГОСТ 17378']},
- cap:{t:'Заглушки эллиптические',s:'Для заглушения концов трубопровода и трубных пучков',icon:'i-cap',specs:[['Материал','Сталь'],['Покрытие','С антикоррозийным покрытием и без']],
-  d:['<h2>Описание</h2><p>Эллиптические заглушки закрывают концы трубопровода и трубных пучков. Стальные, по ГОСТ 17379, с покрытием и без.</p>'],g:['ГОСТ 17379']},
- supports:{t:'Опоры трубопроводов',s:'Неподвижные и подвижные опоры для трубопроводов',icon:'i-support',specs:[['Типы','Неподвижные, подвижные'],['Ассортимент и размеры','Уточняются при заказе']],
-  d:['<h2>Описание</h2><p>Опоры воспринимают нагрузку от трубопровода и фиксируют его положение. Ассортимент, типоразмеры и условия поставки уточняйте у менеджера.</p>'],g:[]},
+ tee:{t:'Тройники стальные',s:'Равнопроходные и неравнопроходные',icon:'i-tee',specs:[['Тип','Равнопроходные, неравнопроходные'],['Исполнение','Стальные и с наружной изоляцией']],
+  d:['<h2>Описание</h2><p>Стальные тройники предназначены для разветвления трубопроводных систем. Поставляются стальные и с наружной изоляцией.</p>'],g:['ГОСТ 17376']},
+ reducer:{t:'Переходы концентрические и эксцентрические',s:'Для изменения диаметра трубопровода',icon:'i-reducer',specs:[['Тип','Концентрические, эксцентрические'],['Исполнение','Штампованные, сварные'],['Исполнение','Стальные и с наружной изоляцией']],
+  d:['<h2>Описание</h2><p>Переходы используются для изменения диаметра трубопровода. Штампованные и сварные, концентрические и эксцентрические, стальные и с наружной изоляцией.</p>'],g:['ГОСТ 17378']},
+ cap:{t:'Заглушки эллиптические',s:'Для заглушения концов трубопровода и трубных пучков',icon:'i-cap',specs:[['Материал','Сталь'],['Исполнение','Стальные и с наружной изоляцией']],
+  d:['<h2>Описание</h2><p>Эллиптические заглушки закрывают концы трубопровода и трубных пучков. Стальные, по ГОСТ 17379.</p>'],g:['ГОСТ 17379']},
+ supports:{t:'Скользящие опоры',s:'Для прокладки трубопроводов канальным или наземным способом',icon:'i-support',specs:[['Конструкция','Хомутовые соединения'],['Прокладка','Канальная, наземная'],['Типоразмеры','Уточняются при заказе']],
+  d:['<h2>Описание</h2><p>Скользящие опоры представляют собой хомутовые соединения и рассчитаны для прокладки трубопроводов разного назначения канальным или наземным способом. Изделия обеспечивают передачу нагрузки от труб к несущим конструкциям.</p><p>Особенность этих элементов — свободное и быстрое перемещение вдоль оси трубопровода.</p>'],g:[]},
  ifs:{t:'Изолирующие фланцевые соединения (ИФС)',s:'Электроизолирующие соединения для участков трубопроводов',icon:'i-ifs',specs:[['Назначение','Электрическая изоляция участков трубопровода'],['Ассортимент и размеры','Уточняются при заказе']],
   d:['<h2>Описание</h2><p>Изолирующие фланцевые соединения устанавливаются на трубопроводах для электрического разделения участков, в том числе при электрохимической защите. Типоразмеры и условия поставки уточняйте у менеджера.</p>'],g:[]}
 };
@@ -772,11 +761,6 @@ function openProduct(id){
   go('detail');
 }
 
-/* docs */
-(function(){
-  const c=[['Сертификат на ЦП покрытие','ТУ 1390-003-61829333-12'],['ГОСТ Р 51164-98','Наружное антикоррозийное покрытие'],['ГОСТ 17375','Отводы крутоизогнутые'],['ГОСТ 9.602-2005','Подземные сооружения'],['ТУ 1390-001-61829333-12','Внутреннее антикоррозийное покрытие'],['Сертификат на трубы НКТ','ГОСТ 633-80'],['Разрешение Ростехнадзора','Применение в нефтяной отрасли'],['Санитарно-эпидемиол. заключение','Для систем водоснабжения']];
-  document.getElementById('certs').innerHTML=c.map(x=>'<div class="cert-card"><div class="cert-icon">'+DOC+'</div><h4>'+x[0]+'</h4><p>'+x[1]+'</p></div>').join('');
-})();
 hydrate();
 </script>
 </body>
